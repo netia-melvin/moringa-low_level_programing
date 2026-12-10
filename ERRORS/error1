@@ -1,0 +1,5 @@
+Publickey Denied
+Resolution: 
+Host *
+    AddKeysToAgent yes
+    IdentityFile ~/.ssh/pat-key-gen
