@@ -1,0 +1,446 @@
+/* ==========================================
+   RESET & GLOBAL BASICS
+   ========================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #f8fafc; /* Soft, modern off-white */
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  line-height: 1.6;
+  color: #1e293b; /* Deep slate, much softer and more premium than pure black */
+  background-color: #f8fafc;
+}
+
+/* Base Link Styles */
+a {
+  color: #2563eb;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: #1d4ed8;
+}
+
+/* ==========================================
+   NAVIGATION BAR
+   ========================================== */
+.navbar {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: 70px;
+}
+
+.nav-container {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 18px 20px;
+}
+
+.logo {
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+  float: left; /* Classic float keeps items on same line without flex */
+}
+
+.nav-links {
+  float: right;
+  margin-top: 3px;
+}
+
+.nav-links a {
+  color: #475569;
+  font-weight: 500;
+  font-size: 0.95rem;
+  margin-left: 20px;
+  text-decoration: none;
+}
+
+.nav-links a:hover {
+  color: #2563eb;
+}
+
+/* Call to action button in navbar */
+.nav-links .nav-cta {
+  background-color: #eff6ff;
+  color: #2563eb;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-weight: 600;
+  border: 1px solid #bfdbfe;
+}
+
+.nav-links .nav-cta:hover {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+/* Clearfix for floated navigation */
+.nav-container::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* ==========================================
+   PAGE LAYOUT & CONTAINER
+   ========================================== */
+.content-wrapper {
+  max-width: 840px;
+  margin: 110px auto 40px auto; /* Margin top leaves room for fixed navbar */
+  padding: 0 20px;
+}
+
+/* Section Spacing */
+.section {
+  padding: 60px 0;
+  border-top: 1px solid #e2e8f0;
+}
+
+.section-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+  margin-bottom: 30px;
+  position: relative;
+  padding-bottom: 8px;
+}
+
+/* Subtle accent line under section titles */
+.section-title::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 50px;
+  height: 3px;
+  background-color: #2563eb;
+  border-radius: 2px;
+}
+
+/* ==========================================
+   HERO / ABOUT SECTION
+   ========================================== */
+.hero-section {
+  text-align: center;
+  padding: 50px 0 60px 0;
+}
+
+/* Perfect Circle Headshot Wrapper */
+.profile-container {
+  display: inline-block;
+  position: relative;
+  margin-bottom: 24px;
+}
+
+.profile-pic {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%; /* Perfect circle */
+  object-fit: cover; /* Prevents squishing or stretching */
+  object-position: center 25%; /* Keeps head centered */
+  border: 4px solid #ffffff;
+  box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.15), 0 0 0 2px #2563eb;
+}
+
+.badge {
+  display: inline-block;
+  background-color: #eff6ff;
+  color: #2563eb;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 30px;
+  margin-bottom: 16px;
+  border: 1px solid #dbeafe;
+}
+
+.hero-title {
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.03em;
+  margin-bottom: 12px;
+}
+
+.hero-subtitle {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: #475569;
+  max-width: 650px;
+  margin: 0 auto 20px auto;
+  line-height: 1.4;
+}
+
+.hero-desc {
+  font-size: 1.05rem;
+  color: #64748b;
+  max-width: 680px;
+  margin: 0 auto 30px auto;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   BUTTONS
+   ========================================== */
+.hero-actions {
+  margin-top: 25px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 26px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 8px;
+  text-align: center;
+  margin: 6px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background-color: #2563eb;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
+}
+
+.btn-primary:hover {
+  background-color: #1d4ed8;
+  color: #ffffff;
+}
+
+.btn-secondary {
+  background-color: #ffffff;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+}
+
+.btn-secondary:hover {
+  background-color: #f1f5f9;
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+/* ==========================================
+   WORK EXPERIENCE ITEMS
+   ========================================== */
+.job-item {
+  background-color: #ffffff;
+  border-left: 4px solid #2563eb; /* Professional accent strip */
+  padding: 24px 28px;
+  margin-bottom: 24px;
+  border-radius: 0 10px 10px 0;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.job-header {
+  margin-bottom: 14px;
+}
+
+.job-date {
+  float: right;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #2563eb;
+  background-color: #eff6ff;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.job-role {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.job-company {
+  font-size: 0.95rem;
+  color: #64748b;
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+.job-details {
+  list-style-type: none;
+}
+
+.job-details li {
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+  color: #334155;
+  position: relative;
+  padding-left: 14px;
+}
+
+/* Custom bullet indicator */
+.job-details li::before {
+  content: "•";
+  color: #2563eb;
+  font-weight: bold;
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+/* Clearfix for job date float */
+.job-header::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* ==========================================
+   SKILLS SECTION (Alternative background strip)
+   ========================================== */
+.alt-bg {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 40px 32px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+.skill-row {
+  border-bottom: 1px solid #f1f5f9;
+  padding: 16px 0;
+}
+
+.skill-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.skill-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+
+.skill-desc {
+  font-size: 0.95rem;
+  color: #475569;
+}
+
+/* ==========================================
+   CREDENTIALS & EDUCATION
+   ========================================== */
+.credential-list {
+  list-style-type: none;
+}
+
+.credential-list li {
+  padding: 14px 0;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 1rem;
+}
+
+.credential-list li:last-child {
+  border-bottom: none;
+}
+
+.cert-year {
+  display: inline-block;
+  background-color: #f1f5f9;
+  color: #475569;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+  margin-right: 12px;
+}
+
+.languages-box {
+  margin-top: 25px;
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #1e40af;
+  display: inline-block;
+}
+
+/* ==========================================
+   FOOTER
+   ========================================== */
+.footer {
+  background-color: #0f172a; /* Premium dark navy */
+  color: #cbd5e1;
+  padding: 60px 20px;
+  margin-top: 60px;
+  text-align: center;
+}
+
+.footer-inner {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.footer h2 {
+  color: #ffffff;
+  font-size: 1.85rem;
+  margin-bottom: 10px;
+  letter-spacing: -0.02em;
+}
+
+.footer-lead {
+  color: #94a3b8;
+  font-size: 1.05rem;
+  margin-bottom: 25px;
+}
+
+.contact-details {
+  background-color: #1e293b;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 25px;
+}
+
+.contact-details p {
+  margin: 8px 0;
+  font-size: 1rem;
+}
+
+.contact-details strong {
+  color: #ffffff;
+}
+
+.footer-actions {
+  margin-bottom: 30px;
+}
+
+.footer .btn-secondary {
+  background-color: transparent;
+  color: #ffffff;
+  border: 1px solid #475569;
+}
+
+.footer .btn-secondary:hover {
+  background-color: #1e293b;
+  border-color: #94a3b8;
+}
+
+.copyright {
+  font-size: 0.85rem;
+  color: #64748b;
+  border-top: 1px solid #1e293b;
+  padding-top: 20px;
+}
